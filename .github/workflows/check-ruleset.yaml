@@ -89,13 +89,13 @@ jobs:
           echo "::notice title=Unused Input::The bot-id input and bot-key secret are no longer needed by check-ruleset and can be removed from the calling workflow."
 
       - name: Checkout Repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
         timeout-minutes: 1
 
       - name: Fetch Standard Ruleset
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           repository: ${{ job.workflow_repository }}
           ref: ${{ job.workflow_sha }}
@@ -107,11 +107,11 @@ jobs:
 
       - name: Fetch This Repository's Ruleset
         id: current
-        uses: UoMResearchIT/actions/get-repo-ruleset@c62e71b7108986ca2d5c9338fb8f55061b18ac44 # v1.2.7
+        uses: UoMResearchIT/actions/get-repo-ruleset@v1.2.7
         timeout-minutes: 1
 
       - name: Check Inclusion of Standard Ruleset in Current Ruleset
-        uses: UoMResearchIT/actions/check-ruleset-containment@c62e71b7108986ca2d5c9338fb8f55061b18ac44 # v1.2.7
+        uses: UoMResearchIT/actions/check-ruleset-containment@v1.2.7
         with:
           current: ${{ steps.current.outputs.filename }}
           expected: .standard-ruleset/.github/standard-ruleset/ruleset.json

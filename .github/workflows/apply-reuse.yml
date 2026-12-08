@@ -73,7 +73,7 @@ jobs:
       pull-requests: read
     steps:
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           path: ${{ inputs.work-dir }}
           ref: ${{ inputs.ref }}
@@ -89,7 +89,7 @@ jobs:
           copyright-holder: ${{ inputs.copyright-holder }}
 
       - name: Delete existing fix-headers branches
-        uses: phpdocker-io/github-actions-delete-abandoned-branches@e04764c2f0f714dedb80c42d5174e756568a0452 # v2.0.3
+        uses: phpdocker-io/github-actions-delete-abandoned-branches@v2.0.3
         id: delete
         with:
           github_token: ${{ github.token }}
@@ -120,13 +120,13 @@ jobs:
     steps:
       - name: Commit comment
         if: needs.add-headers.outputs.made-change == 'true'
-        uses: peter-evans/commit-comment@f6d60c65d05bb59f750fa51ad3de1d443ba0eb52 # v4.0.0
+        uses: peter-evans/commit-comment@v4.0.0
         with:
           body: >
             Copyright updates at [.../compare/${{ inputs.branch }}...${{ needs.add-headers.outputs.branch }}](${{ github.server_url }}/${{ github.repository }}/compare/${{ inputs.branch }}...${{ needs.add-headers.outputs.branch }}?expand=1), please review and merge.
 
       - name: PR comment
-        uses: mshick/add-pr-comment@ec328af66588ab8f77cdeb2c264f14aba45bbf59 # v3.12.0
+        uses: mshick/add-pr-comment@v3.12.0
         with:
           refresh-message-position: true
           message-id: reuse-changes
@@ -138,7 +138,7 @@ jobs:
 
       - name: Generate failure marker
         if: needs.add-headers.outputs.made-change == 'true'
-        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        uses: actions/github-script@v9.0.0
         with:
           script: |
             core.setFailed(`Copyright updates at ${process.env.COMPARE_URL}, please review and merge.`)
