@@ -95,14 +95,10 @@ jobs:
         timeout-minutes: 1
 
       - name: Fetch Standard Ruleset
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: $/.github/internal-actions/checkout-self
         with:
-          repository: ${{ job.workflow_repository }}
-          ref: ${{ job.workflow_sha }}
           path: .standard-ruleset
           sparse-checkout: .github/standard-ruleset/ruleset.json
-          sparse-checkout-cone-mode: false
-          persist-credentials: false
         timeout-minutes: 1
 
       - name: Fetch This Repository's Ruleset
